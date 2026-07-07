@@ -51,7 +51,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 
 TEMPLATE_DIR="$REPO_DIR/templates/windtunnel"
-CASE_DIR="${1:-$REPO_DIR/results/boundary_leak/exp6_vel_2_1000}"
+CASE_DIR="${1:-$REPO_DIR/results/boundary_leak/exp6_vel_2}"
 MESH_FILE="${2:-$REPO_DIR/meshes/mesh_surface_0_02_leak_ascii.msh}"
 NPROCS="${3:-20}"
 
