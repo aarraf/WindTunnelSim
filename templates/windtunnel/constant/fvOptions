@@ -1,0 +1,16 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+// No volumetric source for C.
+// Gas enters the domain through the "leak" boundary patch (ID 7)
+// with prescribed velocity vl = (0, 0, 0.2) m/s and concentration C_leak.
+//
+// Emission rate scaling: C_leak = Q / (rho_gas * vl * A_leak)
+// where Q [kg/s] is the mass emission rate, rho_gas [kg/m^3] is the emitted gas
+// density, vl [m/s] is the leak velocity, and A_leak [m^2] is the leak patch area.
+// Default C_leak = 1 (unit concentration); override via run_windtunnel_leak_emisson.sh.

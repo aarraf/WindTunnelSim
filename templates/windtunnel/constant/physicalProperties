@@ -1,0 +1,15 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      physicalProperties;
+}
+
+// Kinematic viscosity matching windtunnel_3d.yaml (viscosity: 0.0001)
+// OpenFOAM 11 uses 'physicalProperties'; older versions use 'transportProperties'.
+// If your OpenFOAM version expects transportProperties, rename this file.
+
+viscosityModel  constant;
+
+nu              [0 2 -1 0 0 0 0] 1.34e-5;

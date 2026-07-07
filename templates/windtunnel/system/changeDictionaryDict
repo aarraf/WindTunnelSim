@@ -1,0 +1,23 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      changeDictionaryDict;
+}
+
+// Fix boundary types after gmshToFoam (sets all to 'patch').
+// Run:  changeDictionary
+// Or use:  bash scripts/openfoam/utils/fix_boundary_types.sh constant/polyMesh/boundary ground obstacles
+
+boundary
+{
+    ground
+    {
+        type            wall;
+    }
+    obstacles
+    {
+        type            wall;
+    }
+}

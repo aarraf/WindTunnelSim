@@ -1,0 +1,74 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+// Boundary conditions matching configs/problem/windtunnel_3d.yaml
+// Inlet: power-law profile  U = -1.4 * (z / 0.35)^0.245
+// Walls:  no-slip            U = (0, 0, 0)
+// Sides/top: slip            free-slip (zero normal velocity)
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    inflow
+    {
+        type            codedFixedValue;
+        value           uniform (-1.4 0 0);
+        name            powerLawInlet;
+        code
+        #{
+            const vectorField& Cf = patch().Cf();
+            vectorField& field = *this;
+
+            const scalar Uref  = 1.4;
+            const scalar H     = 0.35;
+            const scalar alpha = 0.245;
+
+            forAll(Cf, faceI)
+            {
+                scalar z = Foam::max(Cf[faceI].z(), scalar(1e-6));
+                field[faceI] = vector(-Uref * Foam::pow(z / H, alpha), 0, 0);
+            }
+        #};
+    }
+
+    outflow
+    {
+        type            inletOutlet;
+        inletValue      uniform (0 0 0);
+        value           uniform (0 0 0);
+    }
+
+    ground
+    {
+        type            noSlip;
+    }
+
+    obstacles
+    {
+        type            noSlip;
+    }
+
+    sides
+    {
+        type            slip;
+    }
+
+    top
+    {
+        type            slip;
+    }
+
+    leak
+    {
+        type            fixedValue;
+        value           uniform (0 0 1.0);
+    }
+}

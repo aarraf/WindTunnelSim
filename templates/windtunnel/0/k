@@ -1,0 +1,59 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+// Turbulent kinetic energy for k-epsilon RANS.
+// Inlet: k = 1.5 * (I * Uref)^2 = 1.5 * (0.05 * 1.4)^2 = 0.00735
+// Values match ke_boundary_conditions in windtunnel_3d.yaml.
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0.00735;
+
+boundaryField
+{
+    inflow
+    {
+        type            fixedValue;
+        value           uniform 0.00735;
+    }
+
+    outflow
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.00735;
+        value           uniform 0.00735;
+    }
+
+    ground
+    {
+        type            kqRWallFunction;
+        value           uniform 0.00735;
+    }
+
+    obstacles
+    {
+        type            kqRWallFunction;
+        value           uniform 0.00735;
+    }
+
+    sides
+    {
+        type            zeroGradient;
+    }
+
+    top
+    {
+        type            zeroGradient;
+    }
+
+    leak
+    {
+        type            fixedValue;
+        value           uniform 1.5e-4;
+    }
+}

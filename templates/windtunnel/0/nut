@@ -1,0 +1,59 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      nut;
+}
+
+// Turbulent (eddy) viscosity — computed by the turbulence model.
+// Wall patches use nutkWallFunction for proper near-wall treatment.
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inflow
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+
+    outflow
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+
+    ground
+    {
+        type            nutkWallFunction;
+        value           uniform 0;
+    }
+
+    obstacles
+    {
+        type            nutkWallFunction;
+        value           uniform 0;
+    }
+
+    sides
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+
+    top
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+
+    leak
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+}

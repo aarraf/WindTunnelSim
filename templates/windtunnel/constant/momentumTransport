@@ -1,0 +1,20 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      momentumTransport;
+}
+
+// RANS k-epsilon turbulence model.
+// OpenFOAM 11 uses 'momentumTransport'; older versions use 'turbulenceProperties'.
+// If your OpenFOAM version expects turbulenceProperties, rename this file.
+
+simulationType  RAS;
+
+RAS
+{
+    model           kEpsilon;
+    turbulence      on;
+    printCoeffs     on;
+}

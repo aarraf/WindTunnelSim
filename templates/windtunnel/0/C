@@ -1,0 +1,61 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      C;
+}
+
+// Gas concentration for passive scalar transport (advection-diffusion).
+// Inflow: fixedValue 0 (clean air, zero Dirichlet BC).
+// Outflow: inletOutlet (advective outflow, reverts to 0 on backflow).
+// Walls/sides/top: zeroGradient (no flux, homogeneous Neumann).
+// Leak: fixedValue C_leak, computed by run script as C_leak = Q / (rho_gas * vl * A_leak).
+//       Q = total emission rate [kg/s], vl = leak velocity [m/s],
+//       A_leak = leak patch area [m^2], rho_gas = emitted gas density [kg/m^3].
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inflow
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+
+    outflow
+    {
+        type            inletOutlet;
+        inletValue      uniform 0;
+        value           uniform 0;
+    }
+
+    ground
+    {
+        type            zeroGradient;
+    }
+
+    obstacles
+    {
+        type            zeroGradient;
+    }
+
+    sides
+    {
+        type            zeroGradient;
+    }
+
+    top
+    {
+        type            zeroGradient;
+    }
+
+    leak
+    {
+        type            fixedValue;
+        value           uniform 1;
+    }
+}

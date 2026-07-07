@@ -1,0 +1,60 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      epsilon;
+}
+
+// Turbulent dissipation rate for k-epsilon RANS.
+// Inlet: eps = Cmu^0.75 * k^1.5 / (l_ratio * L_char)
+//            = 0.1643 * 0.000630 / 0.0245 ≈ 0.00422
+// Values match ke_boundary_conditions in windtunnel_3d.yaml.
+
+dimensions      [0 2 -3 0 0 0 0];
+
+internalField   uniform 0.00422;
+
+boundaryField
+{
+    inflow
+    {
+        type            fixedValue;
+        value           uniform 0.00422;
+    }
+
+    outflow
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.00422;
+        value           uniform 0.00422;
+    }
+
+    ground
+    {
+        type            epsilonWallFunction;
+        value           uniform 0.00422;
+    }
+
+    obstacles
+    {
+        type            epsilonWallFunction;
+        value           uniform 0.00422;
+    }
+
+    sides
+    {
+        type            zeroGradient;
+    }
+
+    top
+    {
+        type            zeroGradient;
+    }
+
+    leak
+    {
+        type            fixedValue;
+        value           uniform 4.3e-4;
+    }
+}

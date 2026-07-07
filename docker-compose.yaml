@@ -1,0 +1,18 @@
+# Docker Compose: 
+#
+# Usage:
+#   docker compose up -d                   # start container
+#   docker compose exec openfoam bash      # shell into OpenFOAM
+
+
+services:
+
+  openfoam:
+    image: openfoam/openfoam11-paraview510:11
+    container_name: gse-openfoam
+    user: "1000:1000"
+    volumes:
+      - .:/home/openfoam/shared
+    working_dir: /home/openfoam/shared
+    tty: true
+    stdin_open: true

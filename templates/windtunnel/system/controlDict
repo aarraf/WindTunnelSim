@@ -1,0 +1,64 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+// OpenFOAM 11 (Foundation) — steady-state incompressible RANS
+// For older OpenFOAM versions, replace 'foamRun' with 'simpleFoam'.
+application     foamRun;
+solver          incompressibleFluid;
+
+startFrom       startTime;
+startTime       0;
+
+stopAt          endTime;
+endTime         1000;
+
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   500;
+
+purgeWrite      2;
+
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+
+timeFormat      general;
+timePrecision   6;
+
+runTimeModifiable true;
+
+functions
+{
+    residuals
+    {
+        type            residuals;
+        libs            ("libutilityFunctionObjects.so");
+        writeControl    timeStep;
+        writeInterval   1;
+        fields          (U p k epsilon C);
+    }
+
+    scalarTransport
+    {
+        type            scalarTransport;
+        libs            ("libsolverFunctionObjects.so");
+
+        field           C;
+
+        // Constant diffusivity [m^2/s] — molecular + turbulent effective.
+        diffusivity     constant;
+        D               1.1e-5;
+
+        // Do not reset the field each time step — accumulate to steady state.
+        resetOnStartUp  no;
+
+        writeControl    timeStep;
+        writeInterval   500;
+    }
+}

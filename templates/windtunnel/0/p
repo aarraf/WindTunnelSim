@@ -1,0 +1,53 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+
+// Kinematic pressure (p/rho) for incompressible solver.
+// Outlet, sides, top: fixedValue 0 (matching windtunnel_3d.yaml)
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inflow
+    {
+        type            zeroGradient;
+    }
+
+    outflow
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+
+    ground
+    {
+        type            zeroGradient;
+    }
+
+    obstacles
+    {
+        type            zeroGradient;
+    }
+
+    sides
+    {
+        type            zeroGradient;
+    }
+
+    top
+    {
+        type            zeroGradient;
+    }
+
+    leak
+    {
+        type            zeroGradient;
+    }
+}
